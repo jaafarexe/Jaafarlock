@@ -8,13 +8,17 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
 import com.jaafarlock.app.JaafarlockApp
 
 /**
- * Keeps screen-off re-lock enforcement alive offline.
+ * Keeps screen-off re-lock enforcement alive 100% offline.
+ * Uses ServiceCompat.startForeground with explicit SPECIAL_USE type for Android 14/15+.
  */
 class AppMonitorService : Service() {
 
@@ -28,9 +32,24 @@ class AppMonitorService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        registerReceiver(screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF))
-        startForeground(NOTIFICATION_ID, buildNotification())
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF), RECEIVER_NOT_EXPORTED)
+            } else {
+                registerReceiver(screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF))
+            }
+        }
+        runCatching {
+            val fgsType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            } else 0
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(), fgsType)
+        }.onFailure {
+            stopSelf()
+        }
     }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
 
     override fun onDestroy() {
         runCatching { unregisterReceiver(screenOffReceiver) }
@@ -44,19 +63,28 @@ class AppMonitorService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val mgr = getSystemService(NotificationManager::class.java)
             mgr?.createNotificationChannel(
-                NotificationChannel(channelId, "Jaafarlock Guard", NotificationManager.IMPORTANCE_MIN)
+                NotificationChannel(channelId, "Jaafarlock Guard", NotificationManager.IMPORTANCE_MIN).apply {
+                    setShowBadge(false)
+                }
             )
         }
         return NotificationCompat.Builder(this, channelId)
             .setSmallIcon(android.R.drawable.ic_lock_lock)
             .setContentTitle("Jaafarlock")
-            .setContentText("Offline protection active")
+            .setContentText("الحماية أوفلاين فعّالة")
             .setPriority(NotificationCompat.PRIORITY_MIN)
+            .setSilent(true)
             .setOngoing(true)
             .build()
     }
 
     companion object {
         private const val NOTIFICATION_ID = 7001
+
+        fun startSafely(context: Context) {
+            runCatching {
+                ContextCompat.startForegroundService(context, Intent(context, AppMonitorService::class.java))
+            }
+        }
     }
 }

@@ -17,7 +17,6 @@ import java.time.LocalDate
 
 /**
  * 100% Offline local vault storage backed by private SharedPreferences (backup excluded).
- * Zero network calls, zero third-party telemetry.
  */
 class VaultStore(context: Context) {
     private val prefs: SharedPreferences =
@@ -60,6 +59,8 @@ class VaultStore(context: Context) {
             .putString("stats_date", LocalDate.now().toString())
             .apply()
     }
+
+    fun hasCustomMasterPin(): Boolean = !prefs.getString("master_hash", "").isNullOrEmpty()
 
     fun setMasterPin(pin: String) {
         val hashed = ChallengeCrypto.hashPin(pin)
@@ -140,6 +141,11 @@ class VaultStore(context: Context) {
         saveLockedApps(list)
     }
 
+    fun removeApp(packageName: String) {
+        val list = loadLockedApps().filterNot { it.packageName == packageName }
+        saveLockedApps(list)
+    }
+
     fun findApp(packageName: String): LockedAppConfig? =
         loadLockedApps().firstOrNull { it.packageName == packageName }
 
@@ -151,6 +157,11 @@ class VaultStore(context: Context) {
     fun incrementTodayResisted() {
         val s = loadSettings()
         saveSettings(s.copy(todayResisted = s.todayResisted + 1))
+    }
+
+    fun resetTodayStats() {
+        val s = loadSettings()
+        saveSettings(s.copy(todayAttempts = 0, todayResisted = 0))
     }
 
     fun relockScreenOffApps() {
