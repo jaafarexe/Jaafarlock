@@ -84,6 +84,9 @@ data class JaafarStrings(
     val graceLabel: String,
     val close: String,
     val pausedLabel: String,
+    val selectAll: String,
+    val clearSelection: String,
+    val lockSelectedCount: (Int) -> String,
     val activeCount: (Int) -> String
 ) {
     fun modeName(mode: LockMode): String = when (mode) {
@@ -185,6 +188,9 @@ val ArabicStrings = JaafarStrings(
     graceLabel = "فترة السماح بعد الفتح",
     close = "إغلاق",
     pausedLabel = "موقوف",
+    selectAll = "تحديد الكل",
+    clearSelection = "مسح التحديد",
+    lockSelectedCount = { n -> if (n == 0) "اختر تطبيقاً أو أكثر" else "قفل $n تطبيق دفعة واحدة" },
     activeCount = { n -> "$n تطبيق محمي" }
 )
 
@@ -269,5 +275,8 @@ val EnglishStrings = JaafarStrings(
     graceLabel = "Grace period after unlock",
     close = "Close",
     pausedLabel = "Paused",
+    selectAll = "Select all",
+    clearSelection = "Clear",
+    lockSelectedCount = { n -> if (n == 0) "Select apps to lock" else "Lock $n app${if (n == 1) "" else "s"}" },
     activeCount = { n -> "$n locked" }
 )

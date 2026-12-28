@@ -131,13 +131,20 @@ class VaultStore(context: Context) {
     }
 
     fun upsertApp(config: LockedAppConfig) {
-        val ensured = if (config.mode == LockMode.CHALLENGE && config.challengeHashHex.isEmpty()) {
-            val ch = ChallengeCrypto.generateUnrecoverableChallenge()
-            config.copy(challengeSaltHex = ch.saltHex, challengeHashHex = ch.hashHex)
-        } else config
+        upsertApps(listOf(config))
+    }
+
+    fun upsertApps(configs: List<LockedAppConfig>) {
+        if (configs.isEmpty()) return
         val list = loadLockedApps().toMutableList()
-        val idx = list.indexOfFirst { it.packageName == ensured.packageName }
-        if (idx >= 0) list[idx] = ensured else list.add(ensured)
+        configs.forEach { config ->
+            val ensured = if (config.mode == LockMode.CHALLENGE && config.challengeHashHex.isEmpty()) {
+                val ch = ChallengeCrypto.generateUnrecoverableChallenge()
+                config.copy(challengeSaltHex = ch.saltHex, challengeHashHex = ch.hashHex)
+            } else config
+            val idx = list.indexOfFirst { it.packageName == ensured.packageName }
+            if (idx >= 0) list[idx] = ensured else list.add(ensured)
+        }
         saveLockedApps(list)
     }
 

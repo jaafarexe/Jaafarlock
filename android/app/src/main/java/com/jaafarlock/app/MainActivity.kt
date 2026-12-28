@@ -335,15 +335,23 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
 
-                    // Bespoke Luxury Bottom Sheet: Add Apps
+                    // Bespoke Luxury Bottom Sheet: Multi-Select Add Apps
                     GlassModalSheet(visible = showPicker, onDismiss = { showPicker = false }) {
                         AppPickerSheetContent(
                             alreadyLocked = apps.map { it.packageName }.toSet(),
                             strings = strings,
                             onClose = { showPicker = false },
-                            onPick = { pkg, name ->
-                                app.feedback.success()
-                                saveApp(LockedAppConfig(packageName = pkg, appName = name, mode = LockMode.CHALLENGE))
+                            onToggleFeedback = { checked -> app.feedback.toggle(checked) },
+                            onPickMultiple = { picked ->
+                                if (picked.isNotEmpty()) {
+                                    app.feedback.success()
+                                    app.vault.upsertApps(
+                                        picked.map { (pkg, name) ->
+                                            LockedAppConfig(packageName = pkg, appName = name, mode = LockMode.CHALLENGE)
+                                        }
+                                    )
+                                    apps = app.vault.loadLockedApps()
+                                }
                                 showPicker = false
                             }
                         )
@@ -1001,11 +1009,13 @@ private fun AppPickerSheetContent(
     alreadyLocked: Set<String>,
     strings: JaafarStrings,
     onClose: () -> Unit,
-    onPick: (String, String) -> Unit
+    onToggleFeedback: (Boolean) -> Unit,
+    onPickMultiple: (List<Pair<String, String>>) -> Unit
 ) {
     val ctx = LocalContext.current
     val c = LocalJaafarColors.current
     var query by remember { mutableStateOf("") }
+    var selectedPkgs by remember { mutableStateOf(emptySet<String>()) }
     val allApps = remember {
         runCatching {
             val pm = ctx.packageManager
@@ -1020,11 +1030,49 @@ private fun AppPickerSheetContent(
     val filtered = remember(query, allApps) {
         if (query.isBlank()) allApps else allApps.filter { it.second.contains(query, ignoreCase = true) }
     }
+    val allFilteredSelected = filtered.isNotEmpty() && filtered.all { it.first in selectedPkgs }
 
-    Column(modifier = Modifier.fillMaxWidth().height(500.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier = Modifier.fillMaxWidth().height(540.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(strings.addApps, color = c.textPrimary, fontSize = 19.sp, fontWeight = FontWeight.Bold)
-            CircleGlassButton(Icons.Rounded.Close, c.textPrimary, size = 34.dp, onClick = onClose)
+            Column {
+                Text(strings.addApps, color = c.textPrimary, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                if (selectedPkgs.isNotEmpty()) {
+                    Text(
+                        "${selectedPkgs.size} / ${allApps.size}",
+                        color = c.accent,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (filtered.isNotEmpty()) {
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(if (allFilteredSelected) c.accent.copy(alpha = 0.22f) else c.glassSubtle)
+                            .border(0.8.dp, if (allFilteredSelected) c.accent else c.glassBorderTop.copy(alpha = 0.35f), CircleShape)
+                            .clickable {
+                                val nextSelect = !allFilteredSelected
+                                onToggleFeedback(nextSelect)
+                                selectedPkgs = if (nextSelect) {
+                                    selectedPkgs + filtered.map { it.first }
+                                } else {
+                                    selectedPkgs - filtered.map { it.first }.toSet()
+                                }
+                            }
+                            .padding(horizontal = 12.dp, vertical = 7.dp)
+                    ) {
+                        Text(
+                            if (allFilteredSelected) strings.clearSelection else strings.selectAll,
+                            color = if (allFilteredSelected) c.accent else c.textSecondary,
+                            fontSize = 11.5.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+                CircleGlassButton(Icons.Rounded.Close, c.textPrimary, size = 34.dp, onClick = onClose)
+            }
         }
         // Glass search field
         Row(
@@ -1053,20 +1101,84 @@ private fun AppPickerSheetContent(
         }
         LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(filtered, key = { it.first }) { (pkg, label) ->
+                val isSelected = pkg in selectedPkgs
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
-                        .background(c.glassSubtle)
-                        .clickable { onPick(pkg, label) }
+                        .background(
+                            if (isSelected) c.accent.copy(alpha = if (c.isDark) 0.20f else 0.12f) else c.glassSubtle
+                        )
+                        .border(
+                            width = if (isSelected) 1.2.dp else 0.6.dp,
+                            color = if (isSelected) c.accent else Color.Transparent,
+                            shape = RoundedCornerShape(18.dp)
+                        )
+                        .clickable {
+                            val next = !isSelected
+                            onToggleFeedback(next)
+                            selectedPkgs = if (next) selectedPkgs + pkg else selectedPkgs - pkg
+                        }
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     RealAppIcon(pkg, label, size = 40.dp, cornerRadius = 11.dp)
-                    Text(label, color = c.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Icon(Icons.Rounded.Add, contentDescription = null, tint = c.accent, modifier = Modifier.size(20.dp))
+                    Text(
+                        label,
+                        color = c.textPrimary,
+                        fontSize = 14.5.sp,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    // Crisp multi-select indicator
+                    if (isSelected) {
+                        Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = c.accent, modifier = Modifier.size(23.dp))
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(22.dp)
+                                .clip(CircleShape)
+                                .border(1.5.dp, c.textMuted.copy(alpha = 0.45f), CircleShape)
+                        )
+                    }
                 }
+            }
+        }
+        // Sticky batch lock action button
+        val canSubmit = selectedPkgs.isNotEmpty()
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(
+                    if (canSubmit) Brush.horizontalGradient(listOf(c.accent, c.accent2))
+                    else Brush.horizontalGradient(listOf(c.glassSubtle, c.glassSubtle))
+                )
+                .border(
+                    width = if (canSubmit) 0.dp else 0.8.dp,
+                    color = if (canSubmit) Color.Transparent else c.glassBorderTop.copy(alpha = 0.25f),
+                    shape = RoundedCornerShape(16.dp)
+                )
+                .clickable(enabled = canSubmit) {
+                    val chosen = allApps.filter { it.first in selectedPkgs }
+                    onPickMultiple(chosen)
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (canSubmit) {
+                    Icon(Icons.Rounded.Lock, contentDescription = null, tint = c.accentInk, modifier = Modifier.size(18.dp))
+                }
+                Text(
+                    strings.lockSelectedCount(selectedPkgs.size),
+                    color = if (canSubmit) c.accentInk else c.textMuted,
+                    fontSize = 14.5.sp,
+                    fontWeight = FontWeight.Bold
+                )
             }
         }
     }
