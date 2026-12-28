@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Jaafarlock</string>
+    <string name="accessibility_service_label">حماية Jaafarlock</string>
+    <string name="accessibility_service_description">يراقب فتح التطبيقات المحمية محلياً فقط لعرض شاشة القفل فوراً، بدون أي إنترنت أو جمع بيانات.</string>
+</resources>

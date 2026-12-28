@@ -1,0 +1,2531 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="liquid-glass" data-mode="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#05070b" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235fa8ff'/%3E%3Cstop offset='1' stop-color='%239d7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Crect x='17' y='28' width='30' height='22' rx='7' fill='%23ffffff' fill-opacity='0.92'/%3E%3Cpath d='M23 28v-6a9 9 0 0 1 18 0v6' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='39' r='3' fill='%230b1220'/%3E%3C/svg%3E" />
+  <title>Jaafarlock — قفل تطبيقات فاخر</title>
+  <script>
+    try {
+      const m = localStorage.getItem('jaafarlock-color-scheme');
+      if (m) document.querySelector('meta[name="color-scheme"]').content = m;
+    } catch (_) {}
+  </script>
+  <style>
+    /* ============================================================
+       Jaafarlock — Apple Design × Liquid Glass × 18 Luxury Themes
+       100% Offline • Zero External Dependencies • Pure Compositor Motion
+       ============================================================ */
+    :root {
+      color-scheme: light dark;
+      --font-sans: "SF Pro Display", "SF Pro Text", "SF Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
+      --radius-phone: 50px;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --spring-crisp: linear(0, 0.38 14%, 0.78 30%, 0.96 48%, 1.01 66%, 1);
+      --spring-bounce: linear(0, 0.45 14%, 1.07 34%, 0.97 56%, 1.01 76%, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Default fallback tokens (Liquid Glass Dark) */
+      --studio-bg: #080a0f;
+      --bg-base: #070a10;
+      --bg-aurora-1: rgba(94, 169, 255, 0.38);
+      --bg-aurora-2: rgba(164, 126, 255, 0.30);
+      --bg-aurora-3: rgba(92, 232, 214, 0.24);
+      --glass-bg: rgba(255, 255, 255, 0.085);
+      --glass-bg-strong: rgba(22, 28, 40, 0.72);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.055);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-specular: rgba(255, 255, 255, 0.36);
+      --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      --glass-blur: 26px;
+      --glass-sat: 185%;
+      --text-primary: rgba(255, 255, 255, 0.96);
+      --text-secondary: rgba(235, 241, 255, 0.68);
+      --text-muted: rgba(220, 230, 250, 0.46);
+      --accent: #7ab8ff;
+      --accent-2: #b49bff;
+      --accent-ink: #07101f;
+      --danger: #ff6b7a;
+      --success: #5ce6a0;
+      --warning: #ffd166;
+      --scrim: rgba(4, 7, 14, 0.62);
+      --frame-outer: linear-gradient(145deg, #4b515e 0%, #1c2028 45%, #383e4a 100%);
+      --frame-ring: rgba(255, 255, 255, 0.22);
+      --focus-ring: #7ab8ff;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+
+    /* ---------- 6 LUXURY THEMES (ACCENTS & AURORA PALETTES) ---------- */
+    [data-theme="liquid-glass"] {
+      --accent: #5fa8ff; --accent-2: #8ce4ff; --accent-ink: #041326;
+      --bg-aurora-1: rgba(95, 168, 255, 0.42);
+      --bg-aurora-2: rgba(180, 210, 255, 0.28);
+      --bg-aurora-3: rgba(110, 238, 240, 0.28);
+    }
+    [data-theme="aurora"] {
+      --accent: #53f0be; --accent-2: #9d7bff; --accent-ink: #041d15;
+      --bg-aurora-1: rgba(52, 235, 178, 0.42);
+      --bg-aurora-2: rgba(138, 92, 255, 0.38);
+      --bg-aurora-3: rgba(56, 189, 248, 0.32);
+    }
+    [data-theme="obsidian"] {
+      --accent: #e5e7ec; --accent-2: #9ca3af; --accent-ink: #0b0d11;
+      --bg-aurora-1: rgba(190, 198, 214, 0.16);
+      --bg-aurora-2: rgba(112, 118, 132, 0.16);
+      --bg-aurora-3: rgba(230, 234, 242, 0.10);
+    }
+    [data-theme="champagne"] {
+      --accent: #f3c4a4; --accent-2: #e79bb5; --accent-ink: #27130d;
+      --bg-aurora-1: rgba(243, 196, 164, 0.38);
+      --bg-aurora-2: rgba(231, 155, 181, 0.34);
+      --bg-aurora-3: rgba(255, 224, 178, 0.24);
+    }
+    [data-theme="sapphire"] {
+      --accent: #5f9bff; --accent-2: #4f46e5; --accent-ink: #051029;
+      --bg-aurora-1: rgba(45, 108, 255, 0.44);
+      --bg-aurora-2: rgba(79, 70, 229, 0.36);
+      --bg-aurora-3: rgba(56, 189, 248, 0.24);
+    }
+    [data-theme="emerald"] {
+      --accent: #3ed598; --accent-2: #10b981; --accent-ink: #031f16;
+      --bg-aurora-1: rgba(16, 185, 129, 0.40);
+      --bg-aurora-2: rgba(4, 120, 87, 0.40);
+      --bg-aurora-3: rgba(110, 231, 183, 0.22);
+    }
+
+    /* ---------- 3 APPEARANCE MODES: LIGHT / DARK / OLED ---------- */
+    [data-mode="light"] {
+      --studio-bg: #eef2f7;
+      --bg-base: #f4f7fb;
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.80);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-specular: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 14px 36px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --text-primary: rgba(12, 18, 30, 0.94);
+      --text-secondary: rgba(28, 38, 58, 0.68);
+      --text-muted: rgba(45, 58, 82, 0.48);
+      --scrim: rgba(226, 232, 244, 0.58);
+      --frame-outer: linear-gradient(145deg, #e5e9f0 0%, #b8c0cc 48%, #d9dfe8 100%);
+      --frame-ring: rgba(255, 255, 255, 0.85);
+      --focus-ring: #0f172a;
+      --danger: #e11d48;
+      --success: #059669;
+      --warning: #b45309;
+    }
+    [data-mode="light"][data-theme="obsidian"] {
+      --accent: #1e2430; --accent-2: #525d73; --accent-ink: #ffffff;
+    }
+    [data-mode="light"][data-theme="champagne"] {
+      --accent: #b86c52; --accent-2: #b95e82; --accent-ink: #ffffff;
+    }
+    [data-mode="light"][data-theme="emerald"] {
+      --accent: #0f766e; --accent-2: #059669; --accent-ink: #ffffff;
+    }
+    [data-mode="light"][data-theme="aurora"] {
+      --accent: #0f9b7d; --accent-2: #6d4aff; --accent-ink: #ffffff;
+    }
+
+    [data-mode="dark"] {
+      --studio-bg: #080b11;
+      --bg-base: #070b12;
+    }
+
+    [data-mode="oled"] {
+      --studio-bg: #000000;
+      --bg-base: #000000;
+      --glass-bg: rgba(255, 255, 255, 0.045);
+      --glass-bg-strong: rgba(8, 8, 10, 0.88);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.025);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-specular: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --scrim: rgba(0, 0, 0, 0.84);
+      --frame-outer: linear-gradient(145deg, #2d3138 0%, #090a0c 50%, #202329 100%);
+      --frame-ring: rgba(255, 255, 255, 0.16);
+      --bg-aurora-1: color-mix(in srgb, var(--accent) 12%, transparent);
+      --bg-aurora-2: color-mix(in srgb, var(--accent-2) 10%, transparent);
+      --bg-aurora-3: transparent;
+    }
+
+    /* Accessibility: reduced transparency & high contrast */
+    @media (prefers-reduced-transparency: reduce) {
+      :root { --glass-blur: 0px; --glass-sat: 100%; }
+      [data-mode="light"] { --glass-bg: #ffffff; --glass-bg-strong: #f8fafc; --glass-border: #cbd5e1; }
+      [data-mode="dark"], [data-mode="oled"] { --glass-bg: #141821; --glass-bg-strong: #0e1117; --glass-border: #334155; }
+    }
+    @media (prefers-contrast: more) {
+      [data-mode="light"] { --glass-border: #0f172a; --text-secondary: #1e293b; }
+      [data-mode="dark"], [data-mode="oled"] { --glass-border: #cbd5e1; --text-secondary: #e2e8f0; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background: var(--studio-bg);
+      color: var(--text-primary);
+      transition: background-color 360ms ease, color 260ms ease;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    :where(button, input, select, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* ---------- STUDIO WORKBENCH LAYOUT ---------- */
+    .studio {
+      position: relative;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(290px, 370px) minmax(340px, 420px);
+      gap: clamp(20px, 4vw, 56px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px clamp(16px, 3vw, 32px);
+      overflow-x: clip;
+    }
+
+    @media (max-width: 860px) {
+      .studio {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 20px;
+        padding: 16px 12px 32px;
+      }
+      .studio-panel { width: 100%; max-width: 420px; order: 2; }
+      .phone-stage { order: 1; }
+    }
+
+    /* Ambient studio halo */
+    .studio-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.72;
+    }
+    [data-mode="oled"] .studio-ambient { opacity: 0.22; }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      will-change: transform;
+    }
+    .ambient-orb.a1 { width: 48vw; height: 48vw; top: -12%; inset-inline-start: -8%; background: var(--bg-aurora-1); }
+    .ambient-orb.a2 { width: 44vw; height: 44vw; bottom: -14%; inset-inline-end: -6%; background: var(--bg-aurora-2); }
+    .ambient-orb.a3 { width: 32vw; height: 32vw; top: 38%; inset-inline-start: 35%; background: var(--bg-aurora-3); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body:not(.motion-paused) .ambient-orb.a1 { animation: driftA 22s ease-in-out infinite alternate; }
+      body:not(.motion-paused) .ambient-orb.a2 { animation: driftB 26s ease-in-out infinite alternate; }
+      body:not(.motion-paused) .ambient-orb.a3 { animation: driftC 19s ease-in-out infinite alternate; }
+    }
+    @keyframes driftA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(5%, 7%, 0) scale(1.08); } }
+    @keyframes driftB { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-6%, -5%, 0) scale(1.06); } }
+    @keyframes driftC { from { transform: translate3d(0, 0, 0) scale(0.95); } to { transform: translate3d(4%, -6%, 0) scale(1.05); } }
+
+    /* ---------- GLASS MATERIAL PRIMITIVE ---------- */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-sat));
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* Tactile spring button feedback (response on pointer-down!) */
+    .tactile {
+      transition: transform 280ms ease-out, background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .tactile {
+        transition: transform 320ms linear(0, 0.45 14%, 1.07 34%, 0.97 56%, 1.01 76%, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease;
+      }
+    }
+    .tactile:active, .tactile.is-pressed {
+      transform: scale(0.95);
+      transition-duration: 90ms;
+      transition-timing-function: ease-out;
+    }
+
+    /* ---------- SIDE STUDIO CONTROL PANEL ---------- */
+    .studio-panel {
+      position: relative;
+      z-index: 2;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, white 12%), var(--accent-2));
+      color: var(--accent-ink);
+      box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 32%, transparent), inset 0 1px 0 rgba(255,255,255,0.55);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: 0;
+    }
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .badge-offline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--success);
+      background: color-mix(in srgb, var(--success) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 26%, transparent);
+      width: fit-content;
+    }
+
+    .ctrl-group { display: flex; flex-direction: column; gap: 9px; }
+    .ctrl-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Segmented Control (Light / Dark / OLED) */
+    .segmented {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      gap: 2px;
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      padding: 8px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 200ms ease, background-color 220ms ease, box-shadow 220ms ease;
+    }
+    .seg-btn[aria-pressed="true"] {
+      color: var(--text-primary);
+      background: var(--glass-bg-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16), inset 0 1px 0 var(--glass-specular);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .swatch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .swatch-btn[aria-pressed="true"] {
+      color: var(--text-primary);
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--glass-bg-subtle));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.5), 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+    }
+    .pill-btn:hover { background: var(--glass-bg); }
+    .pill-btn.active {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 46%, transparent);
+    }
+
+    .studio-hint {
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+      margin: 0;
+    }
+
+    /* ---------- TITANIUM PHONE MOCKUP STAGE ---------- */
+    .phone-stage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 100%;
+    }
+    .phone-frame {
+      position: relative;
+      width: min(388px, 100%);
+      height: min(760px, calc(100dvh - 34px));
+      min-height: 600px;
+      border-radius: var(--radius-phone);
+      padding: 10px;
+      background: var(--frame-outer);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.48),
+        0 0 0 1px var(--frame-ring),
+        inset 0 2px 3px rgba(255, 255, 255, 0.28);
+      transition: background 360ms ease, box-shadow 360ms ease;
+    }
+    [data-mode="light"] .phone-frame {
+      box-shadow:
+        0 28px 70px rgba(15, 23, 42, 0.20),
+        0 0 0 1px rgba(255, 255, 255, 0.9),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    }
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 40px;
+      overflow: hidden;
+      background: var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      transition: background-color 360ms ease;
+    }
+
+    /* Internal phone aurora mesh */
+    .phone-aurora {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .phone-aurora i {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(56px);
+      will-change: transform;
+    }
+    .phone-aurora i:nth-child(1) { width: 260px; height: 260px; top: -60px; inset-inline-end: -60px; background: var(--bg-aurora-1); }
+    .phone-aurora i:nth-child(2) { width: 240px; height: 240px; bottom: 80px; inset-inline-start: -70px; background: var(--bg-aurora-2); }
+    .phone-aurora i:nth-child(3) { width: 190px; height: 190px; top: 42%; inset-inline-end: -40px; background: var(--bg-aurora-3); }
+    [data-mode="oled"] .phone-aurora i { opacity: 0.28; filter: blur(68px); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body:not(.motion-paused) .phone-aurora i:nth-child(1) { animation: pDrift1 18s ease-in-out infinite alternate; }
+      body:not(.motion-paused) .phone-aurora i:nth-child(2) { animation: pDrift2 22s ease-in-out infinite alternate; }
+    }
+    @keyframes pDrift1 { from { transform: translate3d(0,0,0); } to { transform: translate3d(-26px, 34px, 0); } }
+    @keyframes pDrift2 { from { transform: translate3d(0,0,0); } to { transform: translate3d(28px, -24px, 0); } }
+
+    /* Dynamic Island & Status Bar */
+    .status-bar {
+      position: relative;
+      z-index: 5;
+      height: 46px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      flex-shrink: 0;
+    }
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 11px;
+      transform: translateX(-50%);
+      width: 102px;
+      height: 27px;
+      border-radius: 999px;
+      background: #000000;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-inline-end: 9px;
+      transition: width 320ms var(--ease-out), height 320ms var(--ease-out);
+      z-index: 6;
+    }
+    .dynamic-island.pulse { width: 138px; }
+    .island-lens {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2f4b86, #090d16 70%);
+    }
+    .status-icons { display: flex; align-items: center; gap: 6px; opacity: 0.9; }
+
+    /* Scrollable App Content inside phone */
+    .phone-content {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 16px 96px;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+    }
+    .phone-content::-webkit-scrollbar { display: none; }
+
+    .screen-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 14px;
+    }
+    .screen-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .screen-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 4px 0 0;
+    }
+    .icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Hero Stats Card */
+    .hero-stats {
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+    }
+    .ring-wrap svg { width: 68px; height: 68px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--glass-border); stroke-width: 6; }
+    .ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 450ms var(--ease-out);
+    }
+    .ring-num {
+      position: absolute;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .stat-meta { display: flex; flex-direction: column; gap: 5px; }
+    .stat-heading { font-size: 0.94rem; font-weight: 700; margin: 0; }
+    .stat-caption { font-size: 0.74rem; color: var(--text-secondary); margin: 0; line-height: 1.35; }
+    .stat-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .mini-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+    }
+
+    /* Section Title */
+    .sec-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 12px 4px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Locked App Row Card */
+    .app-list { display: flex; flex-direction: column; gap: 9px; }
+    .app-card {
+      border-radius: 20px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--glass-specular), transparent);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.08rem;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .app-info { flex: 1; min-width: 0; text-align: start; }
+    .app-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .app-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .grace-pill {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      color: var(--success);
+      background: color-mix(in srgb, var(--success) 15%, transparent);
+    }
+    .app-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .open-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
+      color: var(--text-primary);
+    }
+    .cfg-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+    }
+
+    /* Themes Tab inside Phone */
+    .phone-theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ptheme-card {
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: start;
+      position: relative;
+      overflow: hidden;
+    }
+    .ptheme-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1.5px var(--accent), var(--glass-shadow);
+    }
+    .ptheme-preview {
+      height: 54px;
+      border-radius: 13px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .ptheme-name { font-size: 0.82rem; font-weight: 700; }
+    .ptheme-desc { font-size: 0.69rem; color: var(--text-secondary); margin-top: -6px; }
+
+    /* Settings List */
+    .settings-group {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .settings-row {
+      width: 100%;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--glass-border);
+      text-align: start;
+    }
+    .settings-row:last-child { border-bottom: 0; }
+    .s-title { font-size: 0.86rem; font-weight: 600; }
+    .s-desc { font-size: 0.71rem; color: var(--text-secondary); margin-top: 2px; }
+
+    /* Apple-style Toggle Switch */
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(120, 130, 150, 0.34);
+      border: 1px solid var(--glass-border);
+      transition: background-color 220ms ease;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      inset-inline-start: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+      transition: transform 280ms var(--ease-out);
+    }
+    .switch[aria-checked="true"] { background: var(--accent); border-color: transparent; }
+    [dir="rtl"] .switch[aria-checked="true"]::after { transform: translateX(-18px); }
+    [dir="ltr"] .switch[aria-checked="true"]::after { transform: translateX(18px); }
+
+    /* Floating Bottom Glass Tab Bar */
+    .tab-bar {
+      position: absolute;
+      z-index: 8;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      height: 60px;
+      border-radius: 30px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .tab-btn {
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: color 180ms ease, background-color 220ms ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--text-primary);
+      background: color-mix(in srgb, var(--accent) 20%, var(--glass-bg));
+      box-shadow: inset 0 1px 0 var(--glass-specular);
+    }
+
+    /* Home Indicator */
+    .home-bar {
+      position: absolute;
+      z-index: 9;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 4px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--text-primary) 34%, transparent);
+      pointer-events: none;
+    }
+
+    /* ---------- OVERLAYS INSIDE PHONE (Challenge / PIN / Disguise / Gate) ---------- */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 46px 20px 22px;
+      background: var(--scrim);
+      backdrop-filter: blur(34px) saturate(190%);
+      -webkit-backdrop-filter: blur(34px) saturate(190%);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+      transition: opacity 240ms var(--ease-out), transform 320ms var(--ease-out);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .overlay::-webkit-scrollbar { display: none; }
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .overlay { transform: none; transition: opacity 180ms ease; }
+    }
+
+    .ov-top { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+    .ov-close {
+      position: absolute;
+      top: 46px;
+      inset-inline-start: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+    }
+    .ov-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--accent);
+    }
+    .ov-title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; margin: 2px 0 0; }
+    .ov-sub { font-size: 0.75rem; color: var(--text-secondary); margin: 0; line-height: 1.35; max-width: 260px; }
+
+    /* PIN Dots */
+    .pin-dots {
+      display: flex;
+      gap: 13px;
+      margin: 10px 0 4px;
+      justify-content: center;
+    }
+    .pin-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid color-mix(in srgb, var(--text-primary) 45%, transparent);
+      background: transparent;
+      transition: transform 180ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+    .pin-dot.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.16);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+    .pin-dot.error {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-11px); }
+      38% { transform: translateX(10px); }
+      58% { transform: translateX(-7px); }
+      78% { transform: translateX(5px); }
+    }
+    .shake { animation: shakeX 380ms var(--ease-out); }
+
+    /* Attempt Progress Orbs */
+    .attempt-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .attempt-orbs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 250px; }
+    .attempt-orb {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--glass-border);
+      transition: background-color 220ms ease, transform 280ms var(--ease-out);
+    }
+    .attempt-orb.done {
+      background: var(--accent);
+      transform: scale(1.18);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+    .attempt-text { font-size: 0.72rem; color: var(--text-secondary); font-weight: 600; }
+
+    /* Liquid Glass Keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 66px);
+      gap: 10px 14px;
+      justify-content: center;
+      direction: ltr;
+      margin: 4px 0;
+    }
+    .key-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.52rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16), inset 0 1px 0 var(--glass-specular);
+      position: relative;
+      overflow: hidden;
+      transition: transform 240ms ease-out, background-color 140ms ease, opacity 180ms ease;
+    }
+    .key-btn:active {
+      transform: scale(0.90);
+      background: color-mix(in srgb, var(--accent) 26%, var(--glass-bg));
+      transition-duration: 70ms;
+    }
+    .key-btn:disabled { opacity: 0.34; pointer-events: none; }
+    .key-btn.ghost {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      font-size: 0.85rem;
+    }
+
+    /* Cooldown Banner inside Challenge Lock */
+    .cooldown-card {
+      width: 100%;
+      border-radius: 18px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 2px 0;
+    }
+    .cooldown-time {
+      font-size: 1.12rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--warning);
+    }
+
+    /* Biometric Sensor Button */
+    .bio-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .bio-btn {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      position: relative;
+      background: color-mix(in srgb, var(--accent) 14%, var(--glass-bg));
+      border: 1.5px solid color-mix(in srgb, var(--accent) 52%, transparent);
+      box-shadow: 0 0 42px color-mix(in srgb, var(--accent) 28%, transparent), inset 0 1px 0 var(--glass-specular);
+    }
+    .bio-btn.unlocked {
+      color: var(--success);
+      border-color: var(--success);
+      background: color-mix(in srgb, var(--success) 18%, var(--glass-bg));
+    }
+
+    /* Disguise Dialog (Looks like genuine calm system pause dialog) */
+    .disguise-backdrop {
+      justify-content: center;
+      background: rgba(10, 12, 16, 0.78);
+    }
+    [data-mode="light"] .disguise-backdrop { background: rgba(235, 238, 242, 0.86); }
+    .disguise-box {
+      width: 100%;
+      max-width: 296px;
+      border-radius: 26px;
+      padding: 22px 20px 16px;
+      text-align: center;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+    }
+    .disguise-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      user-select: none;
+      cursor: pointer;
+    }
+    .disguise-msg {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+    .disguise-ok {
+      width: 100%;
+      padding: 11px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+    .hold-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: color-mix(in srgb, var(--accent) 30%, transparent);
+      pointer-events: none;
+      transition: width 700ms linear;
+    }
+    .disguise-ok.holding .hold-bar { width: 100%; }
+
+    /* Unlocked Simulated App Screen */
+    .unlocked-app {
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+    .unlocked-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 700;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.32);
+    }
+
+    /* Native Modal <dialog> for App Config Sheet */
+    dialog.config-dialog {
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      max-width: min(370px, 92vw);
+      width: 100%;
+      color: var(--text-primary);
+      overscroll-behavior: contain;
+    }
+    dialog.config-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog-card {
+      border-radius: 28px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dialog-head h2 { margin: 0; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .mode-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-row label { font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); display: flex; justify-content: space-between; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    select.glass-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.82rem;
+    }
+    .btn-primary {
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .btn-danger {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 280ms var(--ease-out);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="studio-ambient" aria-hidden="true">
+    <div class="ambient-orb a1"></div>
+    <div class="ambient-orb a2"></div>
+    <div class="ambient-orb a3"></div>
+  </div>
+
+  <main class="studio">
+    <!-- ==================== STUDIO SIDE PANEL ==================== -->
+    <aside class="studio-panel glass" aria-label="Jaafarlock Studio Controls">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="10" rx="4"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            <circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Jaafarlock</h1>
+          <p class="brand-sub" data-i18n="brandSub">معاينة Apple Design × Liquid Glass التفاعلية</p>
+        </div>
+      </div>
+
+      <div class="badge-offline">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="offlineBadge">100% أوفلاين • بدون إنترنت</span>
+      </div>
+
+      <!-- Appearance Mode (Light / Dark / OLED) -->
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span data-i18n="appearanceLabel">وضع الشاشة</span>
+          <span id="current-mode-readout">Dark</span>
+        </div>
+        <div class="segmented" role="group" aria-label="Appearance mode">
+          <button type="button" class="seg-btn tactile" data-set-mode="light" aria-pressed="false" data-i18n="modeLight">نهاري</button>
+          <button type="button" class="seg-btn tactile" data-set-mode="dark" aria-pressed="true" data-i18n="modeDark">داكن</button>
+          <button type="button" class="seg-btn tactile" data-set-mode="oled" aria-pressed="false">OLED</button>
+        </div>
+      </div>
+
+      <!-- 6 Luxury Themes -->
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span data-i18n="themesLabel">الثيمات الفخمة (18 مظهر)</span>
+          <span id="current-theme-readout">Liquid Glass</span>
+        </div>
+        <div class="swatch-grid" id="studio-swatches"></div>
+      </div>
+
+      <!-- Quick Controls -->
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span data-i18n="quickControls">تحكم سريع للتجربة</span></div>
+        <div class="action-row">
+          <button type="button" id="studio-lang-btn" class="pill-btn tactile">🌐 English</button>
+          <button type="button" id="studio-sound-btn" class="pill-btn tactile active">🔊 <span data-i18n="soundOn">صوت مفعّل</span></button>
+          <button type="button" id="studio-motion-btn" class="pill-btn tactile">✨ <span data-i18n="motionOn">حركة فعّالة</span></button>
+          <button type="button" id="studio-screenoff-btn" class="pill-btn tactile">🌙 <span data-i18n="screenOff">إغلاق الشاشة</span></button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="action-row">
+          <button type="button" id="studio-ff-btn" class="pill-btn tactile">⏭ <span data-i18n="fastForward">تخطي المهلة</span></button>
+          <button type="button" id="studio-gate-btn" class="pill-btn tactile">🔒 <span data-i18n="testGate">قفل Jaafarlock</span></button>
+        </div>
+      </div>
+
+      <p class="studio-hint" data-i18n="studioHint">
+        جرّب الضغط على أي تطبيق داخل الهاتف لتختبر قفل التحدي بالمهلة التصاعدية، أو وضع التمويه (اضغط مطولاً على «موافق» أو 3 نقرات على العنوان).
+      </p>
+    </aside>
+
+    <!-- ==================== PHONE MOCKUP ==================== -->
+    <section class="phone-stage" aria-label="Jaafarlock Phone Preview">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+          <!-- Status Bar + Dynamic Island -->
+          <div class="status-bar" dir="ltr">
+            <span id="clock-display">9:41</span>
+            <div class="dynamic-island" id="dynamic-island"><span class="island-lens"></span></div>
+            <div class="status-icons" aria-hidden="true">
+              <svg width="14" height="10" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="20" height="10" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="14" height="6" rx="1.5" fill="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <!-- Main App Scrollable Content -->
+          <div class="phone-content" id="phone-content">
+            <!-- TAB: HOME / LOCKS -->
+            <div id="tab-home">
+              <div class="screen-header">
+                <div>
+                  <h2 class="screen-title">Jaafarlock</h2>
+                  <p class="screen-sub" data-i18n="homeSub">حماية هادئة وسريعة — أوفلاين بالكامل</p>
+                </div>
+                <button type="button" id="phone-mute-btn" class="icon-circle glass tactile" aria-label="Toggle sound">
+                  <span id="phone-mute-icon">🔊</span>
+                </button>
+              </div>
+
+              <!-- Quiet Daily Stats -->
+              <div class="hero-stats glass">
+                <div class="ring-wrap">
+                  <svg viewBox="0 0 72 72">
+                    <circle class="ring-track" cx="36" cy="36" r="29"/>
+                    <circle class="ring-fill" id="stats-ring" cx="36" cy="36" r="29" stroke-dasharray="182.2" stroke-dashoffset="182.2"/>
+                  </svg>
+                  <span class="ring-num" id="stat-attempts">0</span>
+                </div>
+                <div class="stat-meta">
+                  <p class="stat-heading" data-i18n="dailyTitle">محاولات اليوم</p>
+                  <p class="stat-caption" id="stat-caption" data-i18n="dailyCap">كل محاولة إضافية بتعطيك لحظة وعي قبل الفتح.</p>
+                  <div class="stat-chips">
+                    <span class="mini-chip" id="stat-resisted">0 منعتها</span>
+                    <span class="mini-chip" id="stat-protected">5 محمية</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sec-title">
+                <span data-i18n="protectedApps">التطبيقات المحمية</span>
+                <span data-i18n="tapToTest">اضغط لفتح وتجربة القفل</span>
+              </div>
+
+              <div class="app-list" id="app-list"></div>
+            </div>
+
+            <!-- TAB: THEMES -->
+            <div id="tab-themes" class="hidden">
+              <div class="screen-header">
+                <div>
+                  <h2 class="screen-title" data-i18n="themesTitle">الثيمات</h2>
+                  <p class="screen-sub" data-i18n="themesSub">6 ثيمات فخمة × نهاري / داكن / OLED</p>
+                </div>
+              </div>
+              <div class="segmented" role="group" aria-label="Phone appearance mode">
+                <button type="button" class="seg-btn tactile" data-set-mode="light" aria-pressed="false" data-i18n="modeLight">نهاري</button>
+                <button type="button" class="seg-btn tactile" data-set-mode="dark" aria-pressed="true" data-i18n="modeDark">داكن</button>
+                <button type="button" class="seg-btn tactile" data-set-mode="oled" aria-pressed="false">OLED</button>
+              </div>
+              <div class="phone-theme-grid" id="phone-theme-grid"></div>
+            </div>
+
+            <!-- TAB: SETTINGS -->
+            <div id="tab-settings" class="hidden">
+              <div class="screen-header">
+                <div>
+                  <h2 class="screen-title" data-i18n="settingsTitle">الإعدادات</h2>
+                  <p class="screen-sub" data-i18n="settingsSub">الخصوصية، اللمس، والصوت</p>
+                </div>
+              </div>
+
+              <div class="settings-group glass">
+                <button type="button" class="settings-row tactile" id="set-lang-row">
+                  <div>
+                    <div class="s-title" data-i18n="langTitle">اللغة والاتجاه</div>
+                    <div class="s-desc" id="set-lang-desc">العربية (RTL)</div>
+                  </div>
+                  <span class="mini-chip" id="set-lang-chip">AR / EN</span>
+                </button>
+                <div class="settings-row">
+                  <div>
+                    <div class="s-title" data-i18n="soundTitle">أصوات اللمس الزجاجية</div>
+                    <div class="s-desc" data-i18n="soundDesc">نقرات خفيفة تحاكي iPhone</div>
+                  </div>
+                  <button type="button" class="switch" role="switch" id="sw-sound" aria-checked="true" aria-label="Sound"></button>
+                </div>
+                <div class="settings-row">
+                  <div>
+                    <div class="s-title" data-i18n="hapticTitle">الاهتزاز اللمسي (Haptics)</div>
+                    <div class="s-desc" data-i18n="hapticDesc">متزامن على نفس إطار الصوت والحركة</div>
+                  </div>
+                  <button type="button" class="switch" role="switch" id="sw-haptic" aria-checked="true" aria-label="Haptics"></button>
+                </div>
+                <div class="settings-row">
+                  <div>
+                    <div class="s-title" data-i18n="selfLockTitle">حماية Jaafarlock بالبصمة</div>
+                    <div class="s-desc" data-i18n="selfLockDesc">مطلوبة لدخول التطبيق وتعديل الأقفال</div>
+                  </div>
+                  <button type="button" class="switch" role="switch" id="sw-selflock" aria-checked="true" aria-label="Self lock"></button>
+                </div>
+              </div>
+
+              <div class="settings-group glass">
+                <button type="button" class="settings-row tactile" id="test-touch-row">
+                  <div>
+                    <div class="s-title" data-i18n="testTouchTitle">اختبار إحساس اللمس والصوت</div>
+                    <div class="s-desc" data-i18n="testTouchDesc">اضغط لتسمع نغمة النجاح الزجاجية</div>
+                  </div>
+                  <span>✨</span>
+                </button>
+                <button type="button" class="settings-row tactile" id="reset-stats-row">
+                  <div>
+                    <div class="s-title" data-i18n="resetStatsTitle">تصفير إحصائيات اليوم</div>
+                    <div class="s-desc" data-i18n="resetStatsDesc">البيانات محلية 100% على جهازك فقط</div>
+                  </div>
+                  <span>↺</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Bottom Glass Tab Bar -->
+          <nav class="tab-bar glass-strong" role="tablist" aria-label="Primary">
+            <button type="button" class="tab-btn tactile" role="tab" data-tab="home" aria-selected="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <span data-i18n="tabHome">الحماية</span>
+            </button>
+            <button type="button" class="tab-btn tactile" role="tab" data-tab="themes" aria-selected="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 4.5 4.5 0 0 1 0-9z"/></svg>
+              <span data-i18n="tabThemes">الثيمات</span>
+            </button>
+            <button type="button" class="tab-btn tactile" role="tab" data-tab="settings" aria-selected="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span data-i18n="tabSettings">الإعدادات</span>
+            </button>
+          </nav>
+
+          <!-- ==================== LOCK OVERLAY (CHALLENGE / STANDARD / SCHEDULED / GATE) ==================== -->
+          <div class="overlay" id="lock-overlay" aria-hidden="true">
+            <button type="button" class="ov-close glass tactile" id="ov-close-btn" aria-label="Close">✕</button>
+            <div class="ov-top">
+              <span class="ov-badge" id="ov-badge">قفل التحدي</span>
+              <h3 class="ov-title" id="ov-title">Instagram</h3>
+              <p class="ov-sub" id="ov-sub">أدخل رمزاً — كلمة السر عشوائية ومشفّرة</p>
+
+              <div class="pin-dots" id="pin-dots">
+                <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+              </div>
+
+              <div class="attempt-row" id="attempt-row">
+                <div class="attempt-orbs" id="attempt-orbs"></div>
+                <div class="attempt-text" id="attempt-text">المحاولة 0 من 5</div>
+              </div>
+            </div>
+
+            <div class="cooldown-card glass hidden" id="cooldown-card">
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;" data-i18n="cooldownWait">مهلة وعي تصاعدية</div>
+                <div style="font-size:0.69rem;color:var(--text-secondary);" data-i18n="cooldownHint">خذ نفساً هادئاً قبل المحاولة التالية</div>
+              </div>
+              <span class="cooldown-time" id="cooldown-time">5s</span>
+            </div>
+
+            <!-- Keypad OR Biometric Ready Stage -->
+            <div class="keypad" id="keypad"></div>
+
+            <div class="bio-stage hidden" id="bio-stage">
+              <button type="button" class="bio-btn tactile" id="bio-unlock-btn" aria-label="Unlock with fingerprint">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 11a3 3 0 0 0-3 3c0 2.5.5 4.8 1.5 7"/>
+                  <path d="M15 14c0 2.2-.3 4.2-1 6"/>
+                  <path d="M6.5 9.5a6.5 6.5 0 0 1 11 0"/>
+                  <path d="M4.2 13a8.8 8.8 0 0 1 .5-3"/>
+                  <path d="M19.8 13c0 3.2-.6 5.6-1.8 7.5"/>
+                  <path d="M12 7a7 7 0 0 0-7 7c0 1.4.2 2.8.6 4.2"/>
+                  <path d="M12 14v3"/>
+                </svg>
+              </button>
+              <div style="font-size:0.86rem;font-weight:700;" id="bio-label">اضغط لفتح التطبيق بالبصمة</div>
+            </div>
+
+            <div style="font-size:0.7rem;color:var(--text-muted);" id="ov-footer">SHA-256 + CSPRNG • 100% Offline</div>
+          </div>
+
+          <!-- ==================== DISGUISE OVERLAY ==================== -->
+          <div class="overlay disguise-backdrop" id="disguise-overlay" aria-hidden="true">
+            <div class="disguise-box">
+              <h3 class="disguise-title" id="disguise-title" data-i18n="disguiseTitle">توقف التطبيق مؤقتاً</h3>
+              <p class="disguise-msg" id="disguise-msg" data-i18n="disguiseMsg">لا يستجيب التطبيق في الوقت الحالي. يمكنك إغلاقه والمحاولة لاحقاً.</p>
+              <button type="button" class="disguise-ok tactile" id="disguise-ok">
+                <span class="hold-bar" id="hold-bar"></span>
+                <span style="position:relative;z-index:1;" data-i18n="disguiseOk">موافق</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== UNLOCKED APP PREVIEW ==================== -->
+          <div class="overlay unlocked-app" id="unlocked-overlay" aria-hidden="true">
+            <div class="unlocked-icon" id="unlocked-icon">IG</div>
+            <div>
+              <h3 class="ov-title" id="unlocked-name">Instagram</h3>
+              <p class="ov-sub" id="unlocked-grace">تم الفتح بالبصمة • مفتوح لمدة 5 دقائق</p>
+            </div>
+            <button type="button" class="btn-primary tactile" id="exit-unlocked-btn" data-i18n="exitApp">الخروج من التطبيق</button>
+          </div>
+
+          <div class="home-bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Modal <dialog> for Per-App Config -->
+  <dialog class="config-dialog" id="config-dialog" aria-labelledby="cfg-title">
+    <div class="dialog-card glass-strong">
+      <div class="dialog-head">
+        <h2 id="cfg-title">Instagram</h2>
+        <button type="button" class="icon-circle glass tactile" id="cfg-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="field-row">
+        <label data-i18n="lockModeLabel">وضع القفل</label>
+        <div class="mode-pills" id="cfg-modes">
+          <button type="button" class="pill-btn tactile" data-cfg-mode="challenge" data-i18n="mChallenge">قفل التحدي</button>
+          <button type="button" class="pill-btn tactile" data-cfg-mode="standard" data-i18n="mStandard">PIN / بصمة</button>
+          <button type="button" class="pill-btn tactile" data-cfg-mode="scheduled" data-i18n="mScheduled">قفل مجدول</button>
+          <button type="button" class="pill-btn tactile" data-cfg-mode="disguise" data-i18n="mDisguise">وضع التمويه</button>
+        </div>
+      </div>
+
+      <div class="field-row" id="cfg-attempts-wrap">
+        <label><span data-i18n="attemptsTarget">عدد المحاولات قبل البصمة</span><strong id="cfg-attempts-val">5</strong></label>
+        <input type="range" id="cfg-attempts" min="3" max="20" step="1" value="5" />
+      </div>
+
+      <div class="field-row" id="cfg-curve-wrap">
+        <label for="cfg-curve" data-i18n="cooldownCurve">منحنى المهلة التصاعدية</label>
+        <select class="glass-select" id="cfg-curve">
+          <option value="gentle">خفيف (3s → 7s → 12s → 20s)</option>
+          <option value="balanced" selected>متوازن (5s → 15s → 30s → 60s)</option>
+          <option value="strict">صارم (10s → 25s → 45s → 90s)</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label for="cfg-grace" data-i18n="graceLabel">فترة السماح بعد الفتح</label>
+        <select class="glass-select" id="cfg-grace">
+          <option value="0">فوري عند الخروج</option>
+          <option value="60">دقيقة واحدة</option>
+          <option value="300" selected>5 دقائق</option>
+          <option value="900">15 دقيقة</option>
+          <option value="-1">حتى إغلاق الشاشة</option>
+        </select>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button type="button" class="btn-primary tactile" id="cfg-save" style="flex:1;" data-i18n="save">حفظ الإعداد</button>
+        <button type="button" class="btn-danger tactile" id="cfg-emergency" data-i18n="emergencyDisable">إلغاء بالبصمة</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast glass-strong" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ============================================================
+       1. I18N (ARABIC RTL DEFAULT + ENGLISH LTR)
+       ============================================================ */
+    const I18N = {
+      ar: {
+        brandSub: 'معاينة Apple Design × Liquid Glass التفاعلية',
+        offlineBadge: '100% أوفلاين • بدون إنترنت',
+        appearanceLabel: 'وضع الشاشة',
+        modeLight: 'نهاري',
+        modeDark: 'داكن',
+        themesLabel: 'الثيمات الفخمة (18 مظهر)',
+        quickControls: 'تحكم سريع للتجربة',
+        soundOn: 'صوت مفعّل',
+        soundOff: 'صامت',
+        motionOn: 'حركة فعّالة',
+        motionOff: 'حركة هادئة',
+        screenOff: 'إغلاق الشاشة',
+        fastForward: 'تخطي المهلة',
+        testGate: 'قفل Jaafarlock',
+        studioHint: 'جرّب الضغط على أي تطبيق داخل الهاتف لتختبر قفل التحدي بالمهلة التصاعدية، أو وضع التمويه (اضغط مطولاً على «موافق» أو 3 نقرات على العنوان).',
+        homeSub: 'حماية هادئة وسريعة — أوفلاين بالكامل',
+        dailyTitle: 'محاولات اليوم',
+        dailyCap: 'كل محاولة إضافية بتعطيك لحظة وعي قبل الفتح.',
+        protectedApps: 'التطبيقات المحمية',
+        tapToTest: 'اضغط لفتح وتجربة القفل',
+        themesTitle: 'الثيمات',
+        themesSub: '6 ثيمات فخمة × نهاري / داكن / OLED',
+        settingsTitle: 'الإعدادات',
+        settingsSub: 'الخصوصية، اللمس، والصوت',
+        langTitle: 'اللغة والاتجاه',
+        soundTitle: 'أصوات اللمس الزجاجية',
+        soundDesc: 'نقرات خفيفة تحاكي iPhone',
+        hapticTitle: 'الاهتزاز اللمسي (Haptics)',
+        hapticDesc: 'متزامن على نفس إطار الصوت والحركة',
+        selfLockTitle: 'حماية Jaafarlock بالبصمة',
+        selfLockDesc: 'مطلوبة لدخول التطبيق وتعديل الأقفال',
+        testTouchTitle: 'اختبار إحساس اللمس والصوت',
+        testTouchDesc: 'اضغط لتسمع نغمة النجاح الزجاجية',
+        resetStatsTitle: 'تصفير إحصائيات اليوم',
+        resetStatsDesc: 'البيانات محلية 100% على جهازك فقط',
+        tabHome: 'الحماية',
+        tabThemes: 'الثيمات',
+        tabSettings: 'الإعدادات',
+        mChallenge: 'قفل التحدي',
+        mStandard: 'PIN / بصمة',
+        mScheduled: 'قفل مجدول',
+        mDisguise: 'وضع التمويه',
+        openBtn: 'فتح',
+        cooldownWait: 'مهلة وعي تصاعدية',
+        cooldownHint: 'خذ نفساً هادئاً قبل المحاولة التالية',
+        disguiseTitle: 'توقف التطبيق مؤقتاً',
+        disguiseMsg: 'لا يستجيب التطبيق في الوقت الحالي. يمكنك إغلاقه والمحاولة لاحقاً.',
+        disguiseOk: 'موافق',
+        exitApp: 'الخروج من التطبيق',
+        lockModeLabel: 'وضع القفل',
+        attemptsTarget: 'عدد المحاولات قبل البصمة',
+        cooldownCurve: 'منحنى المهلة التصاعدية',
+        graceLabel: 'فترة السماح بعد الفتح',
+        save: 'حفظ الإعداد',
+        emergencyDisable: 'إلغاء بالبصمة',
+        challengeSub: 'كلمة السر عشوائية ومشفّرة — حتى إنت ما بتعرفها',
+        standardSub: 'الرمز التجريبي: 1234 — أو استخدم البصمة',
+        scheduledSub: 'مقفول الآن ضمن وقت التركيز (22:00 – 07:00)',
+        gateTitle: 'Jaafarlock محمي',
+        gateSub: 'اضغط لفتح التطبيق ببصمتك أو أدخل 1234',
+        bioReady: 'اكتملت المحاولات! اضغط للفتح بالبصمة',
+        bioDirect: 'اضغط للفتح بالبصمة',
+        screenOffToast: 'تم إغلاق الشاشة — أُعيد قفل التطبيقات المؤقتة',
+        savedToast: 'تم حفظ الإعداد بنجاح',
+        emergencyToast: 'تم إلغاء قفل التحدي بالبصمة (طوارئ)',
+        resistedSuffix: 'منعتها',
+        protectedSuffix: 'محمية',
+        unlockedFor: 'مفتوح حتى',
+        attemptOf: (c, t) => `المحاولة ${c} من ${t}`,
+        graceText: (sec) => sec === 0 ? 'يُعاد القفل فور الخروج' : sec < 0 ? 'يبقى مفتوحاً حتى إغلاق الشاشة' : `مفتوح لمدة ${Math.round(sec / 60)} دقيقة`,
+      },
+      en: {
+        brandSub: 'Interactive Apple Design × Liquid Glass Preview',
+        offlineBadge: '100% Offline • Zero Internet',
+        appearanceLabel: 'Appearance',
+        modeLight: 'Light',
+        modeDark: 'Dark',
+        themesLabel: 'Luxury Themes (18 Variants)',
+        quickControls: 'Quick Studio Controls',
+        soundOn: 'Sound On',
+        soundOff: 'Muted',
+        motionOn: 'Motion On',
+        motionOff: 'Reduced',
+        screenOff: 'Screen Off',
+        fastForward: 'Skip Wait',
+        testGate: 'Gate Lock',
+        studioHint: 'Tap any app inside the phone to try the escalating Challenge Lock, or test Disguise mode (long-press OK or triple-tap the title).',
+        homeSub: 'Calm, instant protection — strictly offline',
+        dailyTitle: "Today's Attempts",
+        dailyCap: 'Every extra pause turns habit into intention.',
+        protectedApps: 'Protected Apps',
+        tapToTest: 'Tap an app to test lock',
+        themesTitle: 'Themes',
+        themesSub: '6 luxury palettes × Light / Dark / OLED',
+        settingsTitle: 'Settings',
+        settingsSub: 'Privacy, touch feel, and audio',
+        langTitle: 'Language & Direction',
+        soundTitle: 'Glass Touch Sounds',
+        soundDesc: 'Subtle synthesized iPhone-like taps',
+        hapticTitle: 'Tactile Haptics',
+        hapticDesc: 'Synced on the same frame as audio & motion',
+        selfLockTitle: 'Biometric Gate for Jaafarlock',
+        selfLockDesc: 'Required to open settings & edit locks',
+        testTouchTitle: 'Test Audio-Haptic Feel',
+        testTouchDesc: 'Tap to play the crystalline unlock chime',
+        resetStatsTitle: "Reset Today's Stats",
+        resetStatsDesc: 'Stored 100% locally on your device',
+        tabHome: 'Vault',
+        tabThemes: 'Themes',
+        tabSettings: 'Settings',
+        mChallenge: 'Challenge',
+        mStandard: 'PIN / Bio',
+        mScheduled: 'Scheduled',
+        mDisguise: 'Disguise',
+        openBtn: 'Open',
+        cooldownWait: 'Escalating pause',
+        cooldownHint: 'Take a calm breath before trying again',
+        disguiseTitle: 'App paused temporarily',
+        disguiseMsg: "This app isn't responding right now. Close it and try again later.",
+        disguiseOk: 'OK',
+        exitApp: 'Leave App',
+        lockModeLabel: 'Lock Mode',
+        attemptsTarget: 'Attempts before fingerprint',
+        cooldownCurve: 'Escalating cooldown curve',
+        graceLabel: 'Grace period after unlock',
+        save: 'Save Changes',
+        emergencyDisable: 'Override (Bio)',
+        challengeSub: "Random encrypted PIN — even you don't know it",
+        standardSub: 'Demo PIN: 1234 — or use fingerprint',
+        scheduledSub: 'Locked for Focus window (22:00 – 07:00)',
+        gateTitle: 'Jaafarlock Locked',
+        gateSub: 'Unlock with fingerprint or enter 1234',
+        bioReady: 'Attempts reached! Tap to unlock with fingerprint',
+        bioDirect: 'Tap to unlock with fingerprint',
+        screenOffToast: 'Screen off — temporary sessions re-locked',
+        savedToast: 'Settings saved',
+        emergencyToast: 'Challenge cleared via biometric override',
+        resistedSuffix: 'resisted',
+        protectedSuffix: 'locked',
+        unlockedFor: 'Open',
+        attemptOf: (c, t) => `Attempt ${c} of ${t}`,
+        graceText: (sec) => sec === 0 ? 'Re-locks immediately on exit' : sec < 0 ? 'Open until screen turns off' : `Open for ${Math.round(sec / 60)} min`,
+      }
+    };
+
+    /* ============================================================
+       2. THEMES CATALOG (6 × 3 MODES = 18 VARIANTS)
+       ============================================================ */
+    const THEMES = [
+      { id: 'liquid-glass', name: 'Liquid Glass', descAr: 'زجاج شفاف سائل', descEn: 'Crystal iOS glass', bg: 'linear-gradient(135deg,#5fa8ff,#c4dcff,#53e0f5)' },
+      { id: 'aurora', name: 'Aurora', descAr: 'شفق قطبي ناعم', descEn: 'Northern lights glow', bg: 'linear-gradient(135deg,#34ebb2,#7c5cff,#38bdf8)' },
+      { id: 'obsidian', name: 'Obsidian', descAr: 'تيتانيوم مطفي فاخر', descEn: 'Matte titanium', bg: 'linear-gradient(135deg,#474e5c,#181c24,#8a92a2)' },
+      { id: 'champagne', name: 'Champagne', descAr: 'ذهبي وردي زجاجي', descEn: 'Warm rose glass', bg: 'linear-gradient(135deg,#f3c4a4,#e79bb5,#ffe3b8)' },
+      { id: 'sapphire', name: 'Sapphire', descAr: 'ياقوتي ليلي عميق', descEn: 'Midnight sapphire', bg: 'linear-gradient(135deg,#2563eb,#4f46e5,#38bdf8)' },
+      { id: 'emerald', name: 'Emerald', descAr: 'زمردي مخملي', descEn: 'Velvet emerald', bg: 'linear-gradient(135deg,#10b981,#047857,#6ee7b7)' },
+    ];
+
+    const COOLDOWN_CURVES = {
+      gentle: [3, 7, 12, 20, 30],
+      balanced: [5, 15, 30, 60, 90],
+      strict: [10, 25, 45, 90, 120],
+    };
+
+    /* ============================================================
+       3. APPLE-GRADE AUDIO & HAPTIC ENGINE (WEB AUDIO API)
+       ============================================================ */
+    const Feedback = {
+      ctx: null,
+      ensure() {
+        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      },
+      vibrate(pattern) {
+        if (state.haptics && typeof navigator.vibrate === 'function') {
+          try { navigator.vibrate(pattern); } catch (_) {}
+        }
+      },
+      islandPulse() {
+        const el = document.getElementById('dynamic-island');
+        el.classList.add('pulse');
+        clearTimeout(this._it);
+        this._it = setTimeout(() => el.classList.remove('pulse'), 320);
+      },
+      tone(freq, dur, gainVal, type = 'sine', slideTo = null) {
+        if (!state.sound) return;
+        this.ensure();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(gainVal, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      },
+      tap(pitchOffset = 0) {
+        this.tone(1150 + pitchOffset * 38, 0.036, 0.045, 'triangle', 640);
+        this.vibrate(8);
+      },
+      toggle(on) {
+        this.tone(on ? 680 : 520, 0.055, 0.045, 'sine', on ? 960 : 390);
+        this.vibrate(10);
+      },
+      tick() {
+        this.tone(1420, 0.022, 0.022, 'sine', 980);
+      },
+      error() {
+        this.tone(185, 0.16, 0.09, 'sine', 120);
+        setTimeout(() => this.tone(150, 0.18, 0.075, 'triangle', 98), 70);
+        this.vibrate([18, 35, 22]);
+        this.islandPulse();
+      },
+      success() {
+        this.tone(587.33, 0.22, 0.055, 'sine');
+        setTimeout(() => this.tone(880, 0.28, 0.055, 'sine'), 65);
+        setTimeout(() => this.tone(1174.66, 0.34, 0.045, 'sine'), 130);
+        this.vibrate([12, 24, 18]);
+        this.islandPulse();
+      }
+    };
+
+    /* ============================================================
+       4. CSPRNG UNRECOVERABLE CHALLENGE HASH (SHA-256)
+       ============================================================ */
+    async function generateUnknownChallengeHash() {
+      const salt = new Uint8Array(16);
+      const randPinBytes = new Uint8Array(4);
+      crypto.getRandomValues(salt);
+      crypto.getRandomValues(randPinBytes);
+      // Create a 64-byte opaque unguessable secret so even the code never holds a plaintext 4-digit PIN
+      const secret = new Uint8Array(salt.length + randPinBytes.length + 12);
+      secret.set(salt, 0);
+      crypto.getRandomValues(secret.subarray(salt.length));
+      const digest = await crypto.subtle.digest('SHA-256', secret);
+      // Wipe raw secret bytes immediately
+      secret.fill(0);
+      randPinBytes.fill(0);
+      return {
+        saltHex: [...salt].map(b => b.toString(16).padStart(2, '0')).join(''),
+        hashHex: [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('')
+      };
+    }
+
+    async function verifyAgainstUnknownHash(pin, saltHex, hashHex) {
+      const data = new TextEncoder().encode(`${saltHex}:${pin}`);
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+      return hex === hashHex;
+    }
+
+    /* ============================================================
+       5. STATE (PERSISTED 100% OFFLINE IN localStorage)
+       ============================================================ */
+    const DEFAULT_APPS = [
+      { id: 'ig', name: 'Instagram', abbr: 'IG', color: 'linear-gradient(135deg,#f58529,#dd2a7b,#8134af)', mode: 'challenge', targetAttempts: 5, attemptsDone: 0, curve: 'balanced', graceSec: 300, unlockedUntil: 0, enabled: true },
+      { id: 'tt', name: 'TikTok', abbr: 'TT', color: 'linear-gradient(135deg,#111827,#25f4ee,#fe2c55)', mode: 'challenge', targetAttempts: 4, attemptsDone: 0, curve: 'strict', graceSec: 60, unlockedUntil: 0, enabled: true },
+      { id: 'yt', name: 'YouTube', abbr: 'YT', color: 'linear-gradient(135deg,#ff0033,#9b0020)', mode: 'scheduled', targetAttempts: 3, attemptsDone: 0, curve: 'gentle', graceSec: 900, unlockedUntil: 0, enabled: true },
+      { id: 'x',  name: 'X / Twitter', abbr: 'X', color: 'linear-gradient(135deg,#27272a,#09090b)', mode: 'disguise', targetAttempts: 3, attemptsDone: 0, curve: 'balanced', graceSec: -1, unlockedUntil: 0, enabled: true },
+      { id: 'wa', name: 'WhatsApp', abbr: 'WA', color: 'linear-gradient(135deg,#25d366,#075e54)', mode: 'standard', targetAttempts: 3, attemptsDone: 0, curve: 'gentle', graceSec: 300, unlockedUntil: 0, enabled: true },
+    ];
+
+    const state = {
+      lang: 'ar',
+      theme: 'liquid-glass',
+      mode: 'dark',
+      sound: true,
+      haptics: true,
+      motionPaused: false,
+      selfLock: true,
+      todayAttempts: 3,
+      todayResisted: 2,
+      apps: DEFAULT_APPS,
+      activeLock: null,     // { appId, type: 'app'|'gate', pin: '', cooldown: 0, timerId: null }
+      editingAppId: null,
+      challengeHashes: {},  // { appId: { saltHex, hashHex } }
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('jaafarlock-state-v1') || 'null');
+      if (saved) Object.assign(state, saved, { activeLock: null, editingAppId: null });
+    } catch (_) {}
+
+    function persist() {
+      try {
+        const copy = { ...state, activeLock: null, editingAppId: null };
+        localStorage.setItem('jaafarlock-state-v1', JSON.stringify(copy));
+      } catch (_) {}
+    }
+
+    /* ============================================================
+       6. DOM HELPERS & RENDERING
+       ============================================================ */
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => [...document.querySelectorAll(sel)];
+    const t = (key) => I18N[state.lang][key];
+
+    function showToast(msg) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function applyThemeAndMode() {
+      document.documentElement.dataset.theme = state.theme;
+      document.documentElement.dataset.mode = state.mode;
+      const metaCS = document.querySelector('meta[name="color-scheme"]');
+      const resolved = state.mode === 'light' ? 'light' : 'dark';
+      metaCS.content = resolved;
+      try { localStorage.setItem('jaafarlock-color-scheme', resolved); } catch (_) {}
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      metaTheme.content = state.mode === 'oled' ? '#000000' : state.mode === 'light' ? '#eef2f7' : '#080b11';
+
+      $$('[data-set-mode]').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.setMode === state.mode));
+      const themeObj = THEMES.find(x => x.id === state.theme);
+      $('#current-theme-readout').textContent = themeObj ? themeObj.name : state.theme;
+      $('#current-mode-readout').textContent = state.mode === 'oled' ? 'OLED' : state.mode === 'light' ? t('modeLight') : t('modeDark');
+      renderThemeSwatches();
+      persist();
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = state.lang === 'ar' ? 'Jaafarlock — قفل تطبيقات فاخر' : 'Jaafarlock — Luxury App Locker';
+      $$('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (typeof I18N[state.lang][key] === 'string') el.textContent = I18N[state.lang][key];
+      });
+      $('#studio-lang-btn').textContent = state.lang === 'ar' ? '🌐 English' : '🌐 العربية';
+      $('#set-lang-desc').textContent = state.lang === 'ar' ? 'العربية (RTL)' : 'English (LTR)';
+      $('#current-mode-readout').textContent = state.mode === 'oled' ? 'OLED' : state.mode === 'light' ? t('modeLight') : t('modeDark');
+      $('#studio-motion-btn').innerHTML = `${state.motionPaused ? '⏸' : '✨'} <span>${state.motionPaused ? t('motionOff') : t('motionOn')}</span>`;
+      renderApps();
+      renderStats();
+      renderThemeSwatches();
+      updateSoundUI();
+      persist();
+    }
+
+    function updateSoundUI() {
+      $('#phone-mute-icon').textContent = state.sound ? '🔊' : '🔇';
+      $('#studio-sound-btn').classList.toggle('active', state.sound);
+      $('#studio-sound-btn').innerHTML = `${state.sound ? '🔊' : '🔇'} <span>${state.sound ? t('soundOn') : t('soundOff')}</span>`;
+      $('#sw-sound').setAttribute('aria-checked', String(state.sound));
+      $('#sw-haptic').setAttribute('aria-checked', String(state.haptics));
+      $('#sw-selflock').setAttribute('aria-checked', String(state.selfLock));
+    }
+
+    function renderThemeSwatches() {
+      const side = $('#studio-swatches');
+      side.innerHTML = THEMES.map(th => `
+        <button type="button" class="swatch-btn tactile" data-set-theme="${th.id}" aria-pressed="${state.theme === th.id}">
+          <span class="swatch-dot" style="background:${th.bg}"></span>
+          <span>${th.name.split(' ')[0]}</span>
+        </button>
+      `).join('');
+
+      const phone = $('#phone-theme-grid');
+      phone.innerHTML = THEMES.map(th => `
+        <button type="button" class="ptheme-card glass tactile" data-set-theme="${th.id}" aria-pressed="${state.theme === th.id}">
+          <div class="ptheme-preview" style="background:${th.bg}"></div>
+          <div class="ptheme-name">${th.name}</div>
+          <div class="ptheme-desc">${state.lang === 'ar' ? th.descAr : th.descEn}</div>
+        </button>
+      `).join('');
+
+      $$('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.setTheme;
+          Feedback.tap(2);
+          applyThemeAndMode();
+        });
+      });
+    }
+
+    function modeLabel(m) {
+      return { challenge: t('mChallenge'), standard: t('mStandard'), scheduled: t('mScheduled'), disguise: t('mDisguise') }[m] || m;
+    }
+
+    function isGraceActive(app) {
+      if (app.graceSec === -1 && app.unlockedUntil === -1) return true;
+      return app.unlockedUntil > Date.now();
+    }
+
+    function renderStats() {
+      $('#stat-attempts').textContent = state.todayAttempts;
+      const pct = Math.min(1, state.todayAttempts / 12);
+      $('#stats-ring').style.strokeDashoffset = String(182.2 * (1 - pct));
+      $('#stat-resisted').textContent = `${state.todayResisted} ${t('resistedSuffix')}`;
+      const lockedCount = state.apps.filter(a => a.enabled).length;
+      $('#stat-protected').textContent = `${lockedCount} ${t('protectedSuffix')}`;
+    }
+
+    function renderApps() {
+      const list = $('#app-list');
+      list.innerHTML = state.apps.map(app => {
+        const openNow = isGraceActive(app);
+        const detail = app.mode === 'challenge'
+          ? `${modeLabel(app.mode)} • ${app.attemptsDone}/${app.targetAttempts}`
+          : modeLabel(app.mode);
+        return `
+          <div class="app-card glass">
+            <div class="app-icon" style="background:${app.color}">${app.abbr}</div>
+            <div class="app-info">
+              <div class="app-name">
+                <span>${app.name}</span>
+                ${openNow ? `<span class="grace-pill">${t('unlockedFor')}</span>` : ''}
+              </div>
+              <div class="app-sub">
+                <span>${app.enabled ? detail : (state.lang === 'ar' ? 'موقوف مؤقتاً' : 'Paused')}</span>
+              </div>
+            </div>
+            <div class="app-actions">
+              <button type="button" class="open-btn tactile" data-open-app="${app.id}">${t('openBtn')}</button>
+              <button type="button" class="cfg-btn tactile" data-cfg-app="${app.id}" aria-label="Configure ${app.name}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      $$('[data-open-app]').forEach(btn => btn.addEventListener('click', () => openSimulatedApp(btn.dataset.openApp)));
+      $$('[data-cfg-app]').forEach(btn => btn.addEventListener('click', () => openConfigDialog(btn.dataset.cfgApp)));
+    }
+
+    /* ============================================================
+       7. KEYPAD BUILDER
+       ============================================================ */
+    function buildKeypad() {
+      const kp = $('#keypad');
+      const layout = ['1','2','3','4','5','6','7','8','9','bio','0','del'];
+      kp.innerHTML = layout.map(k => {
+        if (k === 'bio') {
+          return `<button type="button" class="key-btn ghost tactile" id="kp-bio-btn" aria-label="Fingerprint">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11a3 3 0 0 0-3 3c0 2.5.5 4.8 1.5 7"/><path d="M15 14c0 2.2-.3 4.2-1 6"/><path d="M6.5 9.5a6.5 6.5 0 0 1 11 0"/><path d="M12 7a7 7 0 0 0-7 7"/></svg>
+          </button>`;
+        }
+        if (k === 'del') {
+          return `<button type="button" class="key-btn ghost tactile" data-key="del" aria-label="Delete">⌫</button>`;
+        }
+        return `<button type="button" class="key-btn tactile" data-key="${k}">${k}</button>`;
+      }).join('');
+
+      $$('[data-key]').forEach(btn => {
+        btn.addEventListener('pointerdown', (e) => {
+          const val = btn.dataset.key;
+          if (val === 'del') {
+            Feedback.tap(-3);
+            handleDeleteKey();
+          } else {
+            Feedback.tap(Number(val));
+            handleDigitKey(val);
+          }
+          e.preventDefault();
+        });
+      });
+
+      $('#kp-bio-btn').addEventListener('click', () => {
+        if (!state.activeLock) return;
+        const app = state.apps.find(a => a.id === state.activeLock.appId);
+        if (state.activeLock.type === 'gate' || (app && app.mode !== 'challenge') || (app && app.attemptsDone >= app.targetAttempts)) {
+          performBiometricUnlock();
+        } else {
+          Feedback.error();
+          showToast(state.lang === 'ar' ? `كمّل ${app.targetAttempts - app.attemptsDone} محاولة أولاً` : `Finish ${app.targetAttempts - app.attemptsDone} more attempt(s) first`);
+        }
+      });
+    }
+
+    /* ============================================================
+       8. LOCK OVERLAY LOGIC (CHALLENGE / STANDARD / DISGUISE / GATE)
+       ============================================================ */
+    async function openSimulatedApp(appId) {
+      const app = state.apps.find(a => a.id === appId);
+      if (!app) return;
+      Feedback.tap(1);
+
+      if (!app.enabled || isGraceActive(app)) {
+        showUnlockedApp(app);
+        return;
+      }
+
+      if (app.mode === 'disguise') {
+        openDisguiseOverlay(app);
+        return;
+      }
+
+      if (app.mode === 'challenge' && !state.challengeHashes[app.id]) {
+        state.challengeHashes[app.id] = await generateUnknownChallengeHash();
+        persist();
+      }
+
+      openLockOverlay(app, 'app');
+    }
+
+    function openGateOverlay() {
+      Feedback.tap(0);
+      openLockOverlay({ id: '__gate__', name: t('gateTitle'), mode: 'standard', targetAttempts: 1, attemptsDone: 0 }, 'gate');
+    }
+
+    function openLockOverlay(app, type) {
+      stopCooldownTimer();
+      state.activeLock = { appId: app.id, type, pin: '', cooldown: 0, timerId: null };
+      $('#lock-overlay').classList.add('open');
+      $('#lock-overlay').setAttribute('aria-hidden', 'false');
+      renderLockOverlayState();
+    }
+
+    function closeLockOverlay(countedAsResisted = false) {
+      if (countedAsResisted && state.activeLock && state.activeLock.type === 'app') {
+        const app = state.apps.find(a => a.id === state.activeLock.appId);
+        if (app && app.attemptsDone > 0) {
+          state.todayResisted += 1;
+          renderStats();
+          persist();
+        }
+      }
+      stopCooldownTimer();
+      state.activeLock = null;
+      $('#lock-overlay').classList.remove('open');
+      $('#lock-overlay').setAttribute('aria-hidden', 'true');
+      $('#disguise-overlay').classList.remove('open');
+      $('#disguise-overlay').setAttribute('aria-hidden', 'true');
+    }
+
+    function renderLockOverlayState() {
+      const lk = state.activeLock;
+      if (!lk) return;
+      const app = lk.type === 'gate'
+        ? { id: '__gate__', name: t('gateTitle'), mode: 'standard', targetAttempts: 1, attemptsDone: 0 }
+        : state.apps.find(a => a.id === lk.appId);
+      if (!app) return;
+
+      const isChallenge = lk.type === 'app' && app.mode === 'challenge';
+      const bioReady = isChallenge && app.attemptsDone >= app.targetAttempts;
+
+      $('#ov-badge').textContent = lk.type === 'gate' ? 'Jaafarlock' : modeLabel(app.mode);
+      $('#ov-title').textContent = app.name;
+      $('#ov-sub').textContent = lk.type === 'gate'
+        ? t('gateSub')
+        : isChallenge
+          ? t('challengeSub')
+          : app.mode === 'scheduled'
+            ? t('scheduledSub')
+            : t('standardSub');
+
+      // PIN dots
+      const dots = $$('#pin-dots .pin-dot');
+      dots.forEach((d, idx) => {
+        d.classList.toggle('filled', idx < lk.pin.length);
+        d.classList.remove('error');
+      });
+      $('#pin-dots').classList.toggle('hidden', bioReady);
+
+      // Attempts progress
+      $('#attempt-row').classList.toggle('hidden', !isChallenge);
+      if (isChallenge) {
+        $('#attempt-orbs').innerHTML = Array.from({ length: app.targetAttempts }, (_, i) =>
+          `<span class="attempt-orb ${i < app.attemptsDone ? 'done' : ''}"></span>`
+        ).join('');
+        $('#attempt-text').textContent = t('attemptOf')(app.attemptsDone, app.targetAttempts);
+      }
+
+      // Cooldown banner & keypad disabling
+      const cooling = lk.cooldown > 0;
+      $('#cooldown-card').classList.toggle('hidden', !cooling);
+      $('#cooldown-time').textContent = `${lk.cooldown}s`;
+      $$('#keypad .key-btn').forEach(b => {
+        if (b.id === 'kp-bio-btn') {
+          b.style.opacity = (isChallenge && !bioReady) ? '0.3' : '1';
+        } else {
+          b.disabled = cooling;
+        }
+      });
+
+      // Switch smoothly to Biometric stage once target attempts reached
+      $('#keypad').classList.toggle('hidden', bioReady);
+      $('#bio-stage').classList.toggle('hidden', !bioReady);
+      $('#bio-label').textContent = bioReady ? t('bioReady') : t('bioDirect');
+      $('#bio-unlock-btn').classList.remove('unlocked');
+    }
+
+    function handleDeleteKey() {
+      if (!state.activeLock || state.activeLock.cooldown > 0) return;
+      state.activeLock.pin = state.activeLock.pin.slice(0, -1);
+      renderLockOverlayState();
+    }
+
+    async function handleDigitKey(digit) {
+      const lk = state.activeLock;
+      if (!lk || lk.cooldown > 0 || lk.pin.length >= 4) return;
+      lk.pin += digit;
+      renderLockOverlayState();
+
+      if (lk.pin.length < 4) return;
+
+      const app = lk.type === 'gate'
+        ? { id: '__gate__', mode: 'standard' }
+        : state.apps.find(a => a.id === lk.appId);
+      const entered = lk.pin;
+
+      if (lk.type === 'gate' || app.mode !== 'challenge') {
+        if (entered === '1234') {
+          performBiometricUnlock();
+        } else {
+          triggerWrongAttempt(app, false);
+        }
+        return;
+      }
+
+      // Real SHA-256 verification against CSPRNG unrecoverable hash
+      const ch = state.challengeHashes[app.id] || await generateUnknownChallengeHash();
+      state.challengeHashes[app.id] = ch;
+      const match = await verifyAgainstUnknownHash(entered, ch.saltHex, ch.hashHex);
+      if (match) {
+        performBiometricUnlock();
+      } else {
+        triggerWrongAttempt(app, true);
+      }
+    }
+
+    function triggerWrongAttempt(app, isChallenge) {
+      Feedback.error();
+      $$('#pin-dots .pin-dot').forEach(d => d.classList.add('error'));
+      const dotsWrap = $('#pin-dots');
+      dotsWrap.classList.remove('shake');
+      void dotsWrap.offsetWidth;
+      dotsWrap.classList.add('shake');
+
+      state.todayAttempts += 1;
+      if (isChallenge) {
+        app.attemptsDone = Math.min(app.targetAttempts, app.attemptsDone + 1);
+      }
+      renderStats();
+      renderApps();
+      persist();
+
+      setTimeout(() => {
+        if (!state.activeLock) return;
+        state.activeLock.pin = '';
+        if (isChallenge && app.attemptsDone < app.targetAttempts) {
+          const curve = COOLDOWN_CURVES[app.curve] || COOLDOWN_CURVES.balanced;
+          const idx = Math.min(curve.length - 1, Math.max(0, app.attemptsDone - 1));
+          startCooldown(curve[idx]);
+        }
+        renderLockOverlayState();
+      }, 280);
+    }
+
+    function startCooldown(seconds) {
+      stopCooldownTimer();
+      if (!state.activeLock) return;
+      state.activeLock.cooldown = seconds;
+      state.activeLock.timerId = setInterval(() => {
+        if (!state.activeLock) { stopCooldownTimer(); return; }
+        state.activeLock.cooldown -= 1;
+        if (state.activeLock.cooldown <= 0) {
+          state.activeLock.cooldown = 0;
+          stopCooldownTimer();
+          Feedback.tap(5);
+        } else {
+          Feedback.tick();
+        }
+        renderLockOverlayState();
+      }, 1000);
+    }
+
+    function stopCooldownTimer() {
+      if (state.activeLock && state.activeLock.timerId) {
+        clearInterval(state.activeLock.timerId);
+        state.activeLock.timerId = null;
+      }
+    }
+
+    function performBiometricUnlock() {
+      const lk = state.activeLock;
+      if (!lk) return;
+      Feedback.success();
+      $('#bio-unlock-btn').classList.add('unlocked');
+
+      setTimeout(() => {
+        if (lk.type === 'gate') {
+          closeLockOverlay(false);
+          showToast(state.lang === 'ar' ? 'تم فتح Jaafarlock بالبصمة' : 'Jaafarlock unlocked');
+          return;
+        }
+        const app = state.apps.find(a => a.id === lk.appId);
+        if (!app) return;
+        app.attemptsDone = 0;
+        if (app.graceSec > 0) app.unlockedUntil = Date.now() + app.graceSec * 1000;
+        else if (app.graceSec === -1) app.unlockedUntil = -1;
+        else app.unlockedUntil = 0;
+        // Rotate unknown challenge hash after each full cycle for fresh security
+        if (app.mode === 'challenge') {
+          generateUnknownChallengeHash().then(h => { state.challengeHashes[app.id] = h; persist(); });
+        }
+        renderApps();
+        persist();
+        closeLockOverlay(false);
+        showUnlockedApp(app);
+      }, 280);
+    }
+
+    /* ============================================================
+       9. DISGUISE OVERLAY (LONG-PRESS OK OR 3 TAPS ON TITLE)
+       ============================================================ */
+    let disguiseAppRef = null;
+    let titleTapCount = 0;
+    let titleTapTimer = null;
+    let holdTimer = null;
+
+    function openDisguiseOverlay(app) {
+      disguiseAppRef = app;
+      titleTapCount = 0;
+      $('#disguise-overlay').classList.add('open');
+      $('#disguise-overlay').setAttribute('aria-hidden', 'false');
+    }
+
+    function revealFromDisguise() {
+      if (!disguiseAppRef) return;
+      const app = disguiseAppRef;
+      Feedback.tap(6);
+      $('#disguise-overlay').classList.remove('open');
+      $('#disguise-overlay').setAttribute('aria-hidden', 'true');
+      openLockOverlay(app, 'app');
+    }
+
+    $('#disguise-title').addEventListener('click', () => {
+      titleTapCount += 1;
+      clearTimeout(titleTapTimer);
+      titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 900);
+      if (titleTapCount >= 3) {
+        titleTapCount = 0;
+        revealFromDisguise();
+      }
+    });
+
+    const okBtn = $('#disguise-ok');
+    const clearHold = () => { clearTimeout(holdTimer); okBtn.classList.remove('holding'); };
+    okBtn.addEventListener('pointerdown', (e) => {
+      okBtn.setPointerCapture?.(e.pointerId);
+      okBtn.classList.add('holding');
+      holdTimer = setTimeout(() => {
+        clearHold();
+        revealFromDisguise();
+      }, 700);
+    });
+    okBtn.addEventListener('pointerup', () => {
+      const wasHolding = okBtn.classList.contains('holding');
+      clearHold();
+      if (wasHolding) {
+        // Short tap behaves like genuine fake close
+        $('#disguise-overlay').classList.remove('open');
+        $('#disguise-overlay').setAttribute('aria-hidden', 'true');
+        Feedback.tap(-2);
+      }
+    });
+    okBtn.addEventListener('pointercancel', clearHold);
+
+    /* ============================================================
+       10. UNLOCKED SIMULATED APP
+       ============================================================ */
+    function showUnlockedApp(app) {
+      $('#unlocked-icon').style.background = app.color;
+      $('#unlocked-icon').textContent = app.abbr;
+      $('#unlocked-name').textContent = app.name;
+      $('#unlocked-grace').textContent = t('graceText')(app.graceSec);
+      $('#unlocked-overlay').classList.add('open');
+      $('#unlocked-overlay').setAttribute('aria-hidden', 'false');
+    }
+
+    $('#exit-unlocked-btn').addEventListener('click', () => {
+      Feedback.tap(0);
+      $('#unlocked-overlay').classList.remove('open');
+      $('#unlocked-overlay').setAttribute('aria-hidden', 'true');
+      renderApps();
+    });
+
+    /* ============================================================
+       11. PER-APP CONFIG <dialog>
+       ============================================================ */
+    const cfgDialog = $('#config-dialog');
+    let cfgSelectedMode = 'challenge';
+
+    function syncCfgModeUI() {
+      $$('[data-cfg-mode]').forEach(b => b.classList.toggle('active', b.dataset.cfgMode === cfgSelectedMode));
+      const isChal = cfgSelectedMode === 'challenge';
+      $('#cfg-attempts-wrap').classList.toggle('hidden', !isChal);
+      $('#cfg-curve-wrap').classList.toggle('hidden', !isChal);
+    }
+
+    function openConfigDialog(appId) {
+      const app = state.apps.find(a => a.id === appId);
+      if (!app) return;
+      Feedback.tap(2);
+      state.editingAppId = appId;
+      cfgSelectedMode = app.mode;
+      $('#cfg-title').textContent = app.name;
+      $('#cfg-attempts').value = app.targetAttempts;
+      $('#cfg-attempts-val').textContent = app.targetAttempts;
+      $('#cfg-curve').value = app.curve;
+      $('#cfg-grace').value = String(app.graceSec);
+      syncCfgModeUI();
+      cfgDialog.showModal();
+    }
+
+    $$('[data-cfg-mode]').forEach(b => b.addEventListener('click', () => {
+      cfgSelectedMode = b.dataset.cfgMode;
+      Feedback.tap(1);
+      syncCfgModeUI();
+    }));
+
+    $('#cfg-attempts').addEventListener('input', (e) => {
+      $('#cfg-attempts-val').textContent = e.target.value;
+    });
+
+    $('#cfg-close').addEventListener('click', () => cfgDialog.close());
+
+    $('#cfg-save').addEventListener('click', () => {
+      const app = state.apps.find(a => a.id === state.editingAppId);
+      if (!app) return;
+      app.mode = cfgSelectedMode;
+      app.enabled = true;
+      app.targetAttempts = Number($('#cfg-attempts').value);
+      app.curve = $('#cfg-curve').value;
+      app.graceSec = Number($('#cfg-grace').value);
+      app.attemptsDone = 0;
+      Feedback.success();
+      renderApps();
+      renderStats();
+      persist();
+      cfgDialog.close();
+      showToast(t('savedToast'));
+    });
+
+    $('#cfg-emergency').addEventListener('click', () => {
+      const app = state.apps.find(a => a.id === state.editingAppId);
+      if (!app) return;
+      app.attemptsDone = 0;
+      app.enabled = false;
+      app.unlockedUntil = 0;
+      Feedback.success();
+      renderApps();
+      renderStats();
+      persist();
+      cfgDialog.close();
+      showToast(t('emergencyToast'));
+    });
+
+    /* ============================================================
+       12. WIRE TABS, MODE TOGGLES, STUDIO CONTROLS & CLOCK
+       ============================================================ */
+    $$('[data-tab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        Feedback.tap(1);
+        $$('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b === tab)));
+        ['home', 'themes', 'settings'].forEach(name => {
+          $(`#tab-${name}`).classList.toggle('hidden', name !== target);
+        });
+      });
+    });
+
+    $$('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.setMode;
+        Feedback.toggle(state.mode !== 'light');
+        applyThemeAndMode();
+      });
+    });
+
+    const toggleLang = () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      Feedback.toggle(true);
+      applyLanguage();
+    };
+    $('#studio-lang-btn').addEventListener('click', toggleLang);
+    $('#set-lang-row').addEventListener('click', toggleLang);
+
+    const toggleSound = () => {
+      state.sound = !state.sound;
+      if (state.sound) Feedback.toggle(true);
+      updateSoundUI();
+      persist();
+    };
+    $('#studio-sound-btn').addEventListener('click', toggleSound);
+    $('#phone-mute-btn').addEventListener('click', toggleSound);
+    $('#sw-sound').addEventListener('click', toggleSound);
+
+    $('#sw-haptic').addEventListener('click', () => {
+      state.haptics = !state.haptics;
+      Feedback.toggle(state.haptics);
+      updateSoundUI();
+      persist();
+    });
+
+    $('#sw-selflock').addEventListener('click', () => {
+      state.selfLock = !state.selfLock;
+      Feedback.toggle(state.selfLock);
+      updateSoundUI();
+      persist();
+    });
+
+    $('#studio-motion-btn').addEventListener('click', () => {
+      state.motionPaused = !state.motionPaused;
+      document.body.classList.toggle('motion-paused', state.motionPaused);
+      $('#studio-motion-btn').innerHTML = `${state.motionPaused ? '⏸' : '✨'} <span>${state.motionPaused ? t('motionOff') : t('motionOn')}</span>`;
+      Feedback.toggle(!state.motionPaused);
+    });
+
+    $('#studio-screenoff-btn').addEventListener('click', () => {
+      state.apps.forEach(a => { a.unlockedUntil = 0; });
+      Feedback.toggle(false);
+      renderApps();
+      persist();
+      showToast(t('screenOffToast'));
+    });
+
+    $('#studio-ff-btn').addEventListener('click', () => {
+      if (state.activeLock && state.activeLock.cooldown > 0) {
+        stopCooldownTimer();
+        state.activeLock.cooldown = 0;
+        Feedback.tap(5);
+        renderLockOverlayState();
+      } else {
+        showToast(state.lang === 'ar' ? 'لا توجد مهلة نشطة الآن' : 'No active cooldown');
+      }
+    });
+
+    $('#studio-gate-btn').addEventListener('click', openGateOverlay);
+    $('#ov-close-btn').addEventListener('click', () => closeLockOverlay(true));
+    $('#bio-unlock-btn').addEventListener('click', performBiometricUnlock);
+
+    $('#test-touch-row').addEventListener('click', () => {
+      Feedback.success();
+      showToast(state.lang === 'ar' ? 'إحساس اللمس والصوت يعمل بنجاح' : 'Audio-haptic feel triggered');
+    });
+
+    $('#reset-stats-row').addEventListener('click', () => {
+      state.todayAttempts = 0;
+      state.todayResisted = 0;
+      Feedback.tap(0);
+      renderStats();
+      persist();
+      showToast(state.lang === 'ar' ? 'تم تصفير الإحصائيات' : 'Stats reset');
+    });
+
+    function tickClock() {
+      const d = new Date();
+      $('#clock-display').textContent = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }
+
+    // Boot
+    buildKeypad();
+    applyThemeAndMode();
+    applyLanguage();
+    tickClock();
+    setInterval(tickClock, 15000);
+  })();
+  </script>
+</body>
+</html>

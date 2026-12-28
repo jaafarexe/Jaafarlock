@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Jaafarlock</string>
+    <string name="accessibility_service_label">Jaafarlock App Guard</string>
+    <string name="accessibility_service_description">Detects when a protected app opens on your device so Jaafarlock can show your offline lock screen immediately. Zero data leaves your phone.</string>
+</resources>
