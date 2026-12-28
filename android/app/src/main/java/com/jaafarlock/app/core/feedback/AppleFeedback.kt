@@ -118,30 +118,33 @@ class AppleFeedback(context: Context) {
     }
 
     private fun vibrateLight(durationMs: Long) {
-        if (!hapticsEnabled || vibrator == null || !vibrator.hasVibrator()) return
+        val v = vibrator ?: return
+        if (!hapticsEnabled || !v.hasVibrator()) return
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK))
+                v.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK))
             } else {
-                vibrator.vibrate(VibrationEffect.createOneShot(durationMs, VibrationEffect.DEFAULT_AMPLITUDE))
+                v.vibrate(VibrationEffect.createOneShot(durationMs, VibrationEffect.DEFAULT_AMPLITUDE))
             }
         }
     }
 
     private fun vibrateError() {
-        if (!hapticsEnabled || vibrator == null || !vibrator.hasVibrator()) return
+        val v = vibrator ?: return
+        if (!hapticsEnabled || !v.hasVibrator()) return
         runCatching {
-            vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 18, 34, 24), intArrayOf(0, 185, 0, 155), -1))
+            v.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 18, 34, 24), intArrayOf(0, 185, 0, 155), -1))
         }
     }
 
     private fun vibrateSuccess() {
-        if (!hapticsEnabled || vibrator == null || !vibrator.hasVibrator()) return
+        val v = vibrator ?: return
+        if (!hapticsEnabled || !v.hasVibrator()) return
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
+                v.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
             } else {
-                vibrator.vibrate(VibrationEffect.createOneShot(18, 170))
+                v.vibrate(VibrationEffect.createOneShot(18, 170))
             }
         }
     }
